@@ -1,0 +1,46 @@
+# Acceptance rules used by src/rules.py. The LLM never decides a verdict.
+#
+# EVERY rule ships with verified: false, so each finding reads "Pending verification"
+# until a qualified person completes it from your licensed copy of the code.
+# Do not paste code text into this file.
+#
+# To verify a rule:
+#   1. Set `paragraph` to the governing paragraph.
+#   2. Set `kind` to one of:
+#        not_permitted -> any confirmed instance is rejectable
+#        max_value     -> fill max_mm and/or max_pct_thickness (the stricter applies)
+#        by_thickness  -> fill `table`, rows in ascending thickness, e.g.
+#                         - {max_thickness_mm: <number>, max_mm: <number>, joints: ["Fillet"]}
+#                         (`joints` is optional; omit it to apply the row to all joints)
+#   3. Set verified: true.
+#
+# The `kind` values below are starting suggestions, not statements of the code.
+# Acceptance that depends on length, count or spacing (e.g. porosity clusters)
+# cannot be expressed here: leave it unverified and judge it by hand.
+
+code: "ASME BPVC Section VIII, Division 1"
+edition: "2025"
+
+rules:
+  crack:
+    {kind: not_permitted, paragraph: "", verified: false, critical: true, nde: ["PT or MT to find the full extent", "UT if depth is suspected"]}
+  incomplete_fusion:
+    {kind: not_permitted, paragraph: "", verified: false, critical: true, nde: ["UT or RT to find the extent"]}
+  incomplete_penetration:
+    {kind: not_permitted, paragraph: "", verified: false, critical: true, nde: ["UT or RT to find the extent"]}
+  porosity:
+    {kind: max_value, measure: "largest pore diameter", max_mm: null, max_pct_thickness: null, paragraph: "", verified: false, nde: ["RT to check for internal porosity"]}
+  undercut:
+    {kind: max_value, measure: "maximum depth", max_mm: null, max_pct_thickness: null, paragraph: "", verified: false}
+  underfill:
+    {kind: max_value, measure: "maximum depth", max_mm: null, max_pct_thickness: null, paragraph: "", verified: false}
+  excess_reinforcement:
+    {kind: by_thickness, measure: "height above base metal", table: [], paragraph: "", verified: false}
+  overlap:
+    {kind: not_permitted, paragraph: "", verified: false, nde: ["PT or MT at the weld toe"]}
+  burn_through:
+    {kind: not_permitted, paragraph: "", verified: false, critical: true}
+  arc_strike:
+    {kind: max_value, measure: "depth", max_mm: null, max_pct_thickness: null, paragraph: "", verified: false, nde: ["PT or MT on the arc strike"]}
+  spatter:
+    {kind: max_value, measure: "largest spatter diameter", max_mm: null, max_pct_thickness: null, paragraph: "", verified: false}
